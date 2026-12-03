@@ -138,6 +138,13 @@
 .qr svg { width: 30mm; height: 30mm; display: block; }
 .qr figcaption { font-size: 0.8rem; color: var(--gray); margin-top: 0.25rem; max-width: 30mm; }
 .securite { font-weight: 700; }
+/* Screen theme of the charte (dark): paper and PDFs keep the rules above */
+@media screen {
+  .volet h2 { color: var(--heading); }
+  .groupe .quand { color: var(--blue-mid); }
+  .couverture { color: #fffdfb; }
+  .couverture h2 { color: #fffdfb; }
+}
 @media print {
   @page { size: A4 landscape; margin: 0; }
   body { background: #fff; font-size: 13.5px; }

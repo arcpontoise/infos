@@ -54,6 +54,12 @@
 .notes { margin-top: 1rem; }
 .notes p { margin: 0.4rem 0; font-size: 1.2rem; font-weight: bold; }
 .notes p span { color: var(--danger); }
+/* Screen theme of the charte (dark): paper and PDFs keep the rules above */
+@media screen {
+  .archer { border-left-color: var(--accent); }
+  .archer select { background: var(--bg); color: var(--ink); }
+  .actions button { background: var(--accent); color: var(--on-accent); }
+}
 {% endblock %}
 {% block contenu %}
 <p class="intro">

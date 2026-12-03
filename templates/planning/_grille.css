@@ -102,3 +102,10 @@
 .libre strong { color: var(--accent); }
 .libre-pleine { margin: 6px 0 0 64px; }
 .note { font-size: 1.2rem; font-weight: 600; margin: 1.2rem 0 0.2rem; }
+/* Screen theme of the charte (dark): paper and PDFs keep the rules above */
+@media screen {
+  .entetes h2 { color: var(--heading); }
+  .pastille.adultes { background: var(--blue-mid); }
+  .bloc.jeunes { color: var(--on-accent); }
+  .bloc.adultes { background: var(--blue-mid); color: var(--on-accent); }
+}

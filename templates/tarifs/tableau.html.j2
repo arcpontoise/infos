@@ -15,6 +15,11 @@ td.total { font-weight: 700; background: #e8edf7; }
 .notes p span { color: var(--danger); }
 .telecharger { margin: 0 0 1rem; }
 .telecharger a { color: var(--accent); font-weight: 600; }
+/* Screen theme of the charte (dark): paper and PDFs keep the rules above */
+@media screen {
+  th[scope="row"] { background: var(--bg); }
+  td.total { background: var(--pale); }
+}
 @media print {
   @page { size: A4 landscape; margin: 10mm; }
   body { background: #fff; font-size: 15px; }
