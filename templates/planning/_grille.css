@@ -108,4 +108,5 @@
   .pastille.adultes { background: var(--blue-mid); }
   .bloc.jeunes { color: var(--on-accent); }
   .bloc.adultes { background: var(--blue-mid); color: var(--on-accent); }
+  .bloc.tous { color: var(--on-accent); }
 }

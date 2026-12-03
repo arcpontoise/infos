@@ -140,10 +140,26 @@
 .securite { font-weight: 700; }
 /* Screen theme of the charte (dark): paper and PDFs keep the rules above */
 @media screen {
-  .volet h2 { color: var(--heading); }
-  .groupe .quand { color: var(--blue-mid); }
-  .couverture { color: #fffdfb; }
-  .couverture h2 { color: #fffdfb; }
+  /* On the dark page, the leaflet shows as the paper it is printed on: the
+     light print palette of the charte (tokens.yaml, section print) */
+  .plaquette {
+    --accent: #3f60aa;
+    --accent-light: #8fa6dc;
+    --on-accent: #fff;
+    --blue: #1b2b5a;
+    --blue-mid: #475b8b;
+    --ink: #09132d;
+    --heading: #1b2b5a;
+    --bg: #f3ebe7;
+    --card: #fffdfb;
+    --gray: #3b3f50;
+    --gray-soft: #767e98;
+    --border: #acafc1;
+    --heading-letter-spacing: 0.03em;
+    --heading-transform: uppercase;
+    color-scheme: light;
+    color: var(--ink);
+  }
 }
 @media print {
   @page { size: A4 landscape; margin: 0; }
