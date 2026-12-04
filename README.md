@@ -76,6 +76,14 @@ Les pages chargent `static/js/stats.js`, copie de `suivi/stats.js` du dépôt
 « Refuser la mesure d'audience » en pied de page. Rien n'est envoyé depuis
 un aperçu local ni pendant la génération des PDF.
 
+## Recherche
+
+La génération écrit aussi `dist/recherche.json`, lu par la recherche commune
+du bandeau (charte) : titre, adresse, rubrique, résumé et texte de l'accueil,
+du planning, des tarifs, du calculateur et de la plaquette. Les variantes
+paysage, embarquée et affiche reprennent ces pages et n'y figurent pas
+(`PAGES_INDEXEES` dans `scripts/build.py`).
+
 ## Mise à jour d'une saison
 
 1. Créer une branche.
