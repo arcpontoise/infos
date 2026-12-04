@@ -9,6 +9,7 @@ saisi dans les données, tout est calculé ici.
 
 from __future__ import annotations
 
+import html as html_lib
 import importlib.util
 import json
 import os
@@ -43,6 +44,17 @@ PAGES = {
     "plaquette/affiche.html.j2": "affiche/index.html",
     "tarifs/calculateur.html.j2": "calculateur/index.html",
 }
+
+# Pages listed in the shared search (charte) -> section shown with each result;
+# the landscape, embedded and poster variants repeat these pages and stay out
+PAGES_INDEXEES = {
+    "index.html": "Infos pratiques",
+    "planning/index.html": "Planning",
+    "tarifs/index.html": "Tarifs",
+    "calculateur/index.html": "Tarifs",
+    "plaquette/index.html": "Plaquette",
+}
+TAILLE_TEXTE_INDEX = 6000
 
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 PUBLICS = {"jeunes", "adultes", "tous"}
@@ -559,6 +571,42 @@ def contexte_plaquette(
     return {"plaquette": {**plq, "groupes": groupes}}
 
 
+# --------------------------------------------------------------------- search
+
+
+def entree_recherche(contenu_html: str, adresse: str, rubrique: str) -> dict[str, str]:
+    """One entry of recherche.json, read from a generated page."""
+    titre = re.search(r"<title>(.*?)</title>", contenu_html, flags=re.S)
+    resume = re.search(r'<meta name="description" content="(.*?)">', contenu_html, flags=re.S)
+    debut, fin = contenu_html.find("<main"), contenu_html.rfind("</main>")
+    corps = contenu_html[debut:fin] if debut != -1 and fin != -1 else ""
+    corps = re.sub(r"<(script|style|template)\b.*?</\1>", " ", corps, flags=re.S)
+    texte = html_lib.unescape(re.sub(r"<[^>]+>", " ", corps))
+    texte = re.sub(r"\s+", " ", texte).strip()
+    # Spaces left by removed tags before a comma, a full stop or a parenthesis
+    texte = re.sub(r" ([,.)])", r"\1", texte)
+    if len(texte) > TAILLE_TEXTE_INDEX:
+        texte = texte[:TAILLE_TEXTE_INDEX].rsplit(" ", 1)[0]
+    return {
+        "titre": html_lib.unescape(titre.group(1).split(" — ")[0].strip()) if titre else adresse,
+        "adresse": adresse,
+        "rubrique": rubrique,
+        "resume": html_lib.unescape(resume.group(1).strip()) if resume else texte[:200],
+        "texte": texte,
+    }
+
+
+def index_recherche(site_url: str, entrees: list[dict[str, str]]) -> str:
+    """recherche.json: the pages of this site for the shared search (charte)."""
+    donnees = {
+        "version": 1,
+        "site": "Informations pratiques",
+        "adresse": site_url + "/",
+        "pages": entrees,
+    }
+    return json.dumps(donnees, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
 # ---------------------------------------------------------------------- build
 
 
@@ -623,6 +671,7 @@ def principal() -> int:
         "pdf_disponible": importlib.util.find_spec("weasyprint") is not None,
     }
 
+    index: list[dict[str, str]] = []
     for template, sortie in PAGES.items():
         profondeur = sortie.count("/")
         contexte = {
@@ -642,6 +691,11 @@ def principal() -> int:
             return 1
         destination.write_text(html, encoding="utf-8")
         print(f"Généré : {destination.relative_to(RACINE)}")
+        if sortie in PAGES_INDEXEES:
+            adresse = f"{plq['base_url']}/{sortie.removesuffix('index.html')}"
+            index.append(entree_recherche(html, adresse, PAGES_INDEXEES[sortie]))
+
+    (DIST / "recherche.json").write_text(index_recherche(plq["base_url"], index), encoding="utf-8")
 
     qr_avec_logo(commun["lien_plaquette"], DIST / "static" / "img" / "qr-plaquette.png")
 
