@@ -1,7 +1,7 @@
-jinja2>=3.1
-pillow>=10
-pyyaml>=6.0
-ruff>=0.6
-segno>=1.6
-weasyprint>=62
-yamllint>=1.35
+jinja2>=3.1.6
+pillow>=13.0.0
+pyyaml>=6.0.4
+ruff>=0.17.6
+segno>=1.6.6
+weasyprint>=70.0
+yamllint>=1.38.0
